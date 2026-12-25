@@ -5,7 +5,7 @@ import Navbar from "@/components/navbar";
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
-  params: { storeId: string };
+  params: Promise<{ storeId: string }>;
 }
 
 export default async function DashboardLayout({
@@ -19,7 +19,7 @@ export default async function DashboardLayout({
   }
 
   // Ensure storeId is properly accessed
-  const storeId = params?.storeId;
+  const { storeId } = await params;
 
   if (!storeId) {
     return redirect("/");

@@ -1,26 +1,19 @@
 import prismadb from "@/lib/prismadb";
 
-import PageProps from "next";
 import { BillboardForm } from "./components/billboard-form";
 
 interface BillBoardsPageProps {
-  params: {
+  params: Promise<{
     storeId: string;
     billboardId: string;
-  };
+  }>;
 }
 
-interface CustomPageProps extends PageProps {
-  params: {
-    storeId: string;
-    billboardId: string;
-  };
-}
-
-const BillBoardsPage = async ({ params }: CustomPageProps) => {
+const BillBoardsPage = async ({ params }: BillBoardsPageProps) => {
+  const { billboardId } = await params;
   const billboard = await prismadb.billboard.findUnique({
     where: {
-      id: params.billboardId,
+      id: billboardId,
     },
   });
 
