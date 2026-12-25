@@ -1,0 +1,28 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- checkout: self
+- task: NodeTool@0
+  displayName: Install Node.js
+  inputs:
+    versionSpec: '22.x'
+
+- script: npm ci
+  displayName: Install Dependencies
+
+- script: npx prisma generate
+  displayName: Generate prisma Client
+
+- script: npm run build
+  displayName: Build Tradehive
