@@ -5,10 +5,15 @@ import prismadb from "@/lib/prismadb";
 import { BillboardClient } from "./components/client";
 import { BillboardColumn } from "./components/columns";
 
-const BillBoardsPage = async ({ params }: { params: { storeId: string } }) => {
+const BillBoardsPage = async ({
+  params,
+}: {
+  params: Promise<{ storeId: string }>;
+}) => {
+  const { storeId } = await params;
   const billboards = await prismadb.billboard.findMany({
     where: {
-      storeId: params.storeId,
+      storeId,
     },
     orderBy: {
       createdAt: "desc",

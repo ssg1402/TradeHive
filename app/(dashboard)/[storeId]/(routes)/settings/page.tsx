@@ -5,21 +5,23 @@ import prismadb from "@/lib/prismadb";
 import { SettingsForm } from "./components/settings-form";
 
 interface SettingsPageProps {
-  params: {
-    StoreId: string;
-  };
+  params: Promise<{
+    storeId: string;
+  }>;
 }
 
-const SettingsPage: React.FC<SettingsPageProps> = async ({ params }) => {
+const SettingsPage = async ({ params }: SettingsPageProps) => {
   const { userId } = await auth();
 
   if (!userId) {
     redirect("/sign-in");
   }
 
+  const { storeId } = await params;
+
   const store = await prismadb.store.findFirst({
     where: {
-      id: params.StoreId,
+      id: storeId,
       userId,
     },
   });
